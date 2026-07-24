@@ -102,7 +102,7 @@ let localCartItem =
 
             <button 
               class="btn btn-danger" 
-              onclick="(${e.id})">
+              onclick="deleteCart(${e.id})">
              remove
             </button> 
             
@@ -315,6 +315,39 @@ function total(id){
   total.innerHTML += `<h4>₹${(TotalA / 100).toFixed(2)}</h4>`;
 }
 
+
+function checkout(){
+
+
+  if(localCartItem.length === 0){
+    return alert("Your cart empty")
+  }
+
+  alert("Order Successfully");
+
+  localCartItem = [];
+
+  updateData();
+  update();
+  total();
+}
+
+
+function deleteCart(id) {
+
+  const index = products.findIndex((p) => p.id == id);
+
+  if (index !== -1) {
+
+    products.splice(index, 1);
+
+    showProduct();
+
+
+  }
+  alert("Product Deleted Successfully");
+
+}  
   
 
 
