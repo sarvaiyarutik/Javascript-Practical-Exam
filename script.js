@@ -96,7 +96,7 @@ let localCartItem =
             
             <button 
               class="btn btn-warning" 
-              onclick="(${e.id})">
+              onclick="editBtn(${e.id})">
              Edit
             </button> 
 
@@ -348,6 +348,118 @@ function deleteCart(id) {
   alert("Product Deleted Successfully");
 
 }  
+
+
+function productAdded(){
+
+  const addProduct = document.getElementById("formModal")
+
+  let modal = new bootstrap.Modal(addProduct)
+
+  modal.show();
+ 
+
+}
+
+document.getElementById("formModal").addEventListener("submit", (e) => {
+
+    e.preventDefault();
+
+    const name = document.getElementById("productName").value.trim();
+    const price = document.getElementById("productPrice").value.trim();
+    const img = document.getElementById("productImage").value.trim();
+
+
+    if(!name || !price || !img){
+
+      alert("Product detail required")
+    }
+
+
+    const newProduct = {
+    id: Date.now().toString(),
+    name: name,
+    price: Number(price) * 100,
+    image: img
+};
+
+    products.push({...newProduct});
+
+    console.log("all Product ",products);
+
+    alert("product added successfully");
+
+
+    showProduct();
   
+});
 
 
+function editBtn(id){
+
+
+  try{
+
+
+    const updataModalCart = document.getElementById("editItem");
+
+    const modal = new bootstrap.Modal(updataModalCart);
+
+    modal.show();
+
+    const product = products.find((p)=>p.id === id);
+
+
+    if(!product){
+
+    return  alert("product not found")
+    }
+
+    let index = products.findIndex((p)=>p.id === id);
+
+
+    if(index === -1){
+
+      return alert("product not found")
+    }
+
+    document.getElementById("editProductName").value = product.name;
+    document.getElementById("editProductPrice").value = product.price / 100;
+    document.getElementById("editProductImage").value = product.image
+
+
+    const F = document.getElementById("editModal")
+
+
+    F.onsubmit = function(e){
+
+      e.preventDefault();
+
+
+  let name =  document.getElementById("editProductName").value;
+
+  let price = document.getElementById("editProductPrice").value;
+ 
+    let img = document.getElementById("editProductImage").value;
+
+
+    products[index] ={
+      ...products[index],
+
+       name: name,
+  price: Number(price) * 100,
+  image: img
+    };
+
+    showProduct();
+   modal.hide();
+    alert("Product update successfully")
+}
+showProduct();
+
+
+  }catch(error){
+    console.log(error);
+  }
+
+}

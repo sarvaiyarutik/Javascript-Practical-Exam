@@ -11,7 +11,7 @@
 
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container">
-    <a class="navbar-brand" href="#">ShopNav</a>
+    <a class="navbar-brand" href="#">Luxemart</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -22,12 +22,15 @@
         </li>
         <li class="nav-item">
             <button class="btn btn-info" onclick="showCatModal()" >Cart</button>
-        </li>
+                        <button class="btn btn-info" onclick="productAdded()" >Added Product</button>
+
+          </li>
        
       </ul>
       <form class="d-flex" role="search">
         <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
         <button class="btn btn-outline-success" type="submit">Search</button>
+        
       </form>
     </div>
   </div>
@@ -68,6 +71,70 @@
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary" onclick="checkout()">Product Check</button>
       </div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="modal" id="formModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Product Detail</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="
+      " id = "FromTable">
+      <div class="modal-body">
+           <div class="form-floating mb-3">
+  <input type="text" class="form-control" id="productName" name="productName" required placeholder="name@example.com">
+  <label for="floatingInput">Product name</label>
+</div>
+<div class="form-floating">
+  <input type="text" class="form-control" required id="productPrice" name="productPrice" placeholder="Password">
+  <label for="floatingPassword">Product price</label>
+</div>
+<div class="form-floating"> 
+  <input type="text" class="form-control" required id="productImage" name="productImage" placeholder="Password">
+  <label for="floatingPassword">Product image</label>
+</div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">Product Added</button>
+      </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="editItem" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Modal title</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="" id="editModal">
+      <div class="modal-body">
+           <div class="form-floating mb-3">
+  <input type="text" class="form-control" id="editProductName" name="editProductName" required placeholder="name@example.com">
+  <label for="floatingInput">Product name</label>
+</div>
+<div class="form-floating">
+  <input type="text" class="form-control" required id="editProductPrice" name="editProductPrice" placeholder="Password">
+  <label for="floatingPassword">Product price</label>
+</div>
+<div class="form-floating"> 
+  <input type="text" class="form-control" required id="editProductImage" name="editProductImage" placeholder="Password">
+  <label for="floatingPassword">Product image</label>
+</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">Save changes</button>
+      </div>
+      </form>
     </div>
   </div>
 </div>
